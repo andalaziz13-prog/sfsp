@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>القوات الخاصة للأمن والحماية</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
+        .military-gradient {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+        }
+        .gold-border {
+            border-color: #d4af37;
+        }
+        .gold-text {
+            color: #d4af37;
+        }
+        .gold-bg {
+            background-color: #d4af37;
+        }
+        .tab-active {
+            border-bottom: 3px solid #d4af37;
+            color: #d4af37;
+        }
+        .form-input {
+            background-color: #1e293b;
+            border: 1px solid #334155;
+            color: white;
+            padding: 0.5rem;
+            border-radius: 0.375rem;
+            width: 100%;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: #d4af37;
+            box-shadow: 0 0 0 1px #d4af37;
+        }
+        .btn-primary {
+            background-color: #d4af37;
+            color: #0f172a;
+            padding: 0.5rem 1rem;
+            border-radius: 0.375rem;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        .btn-primary:hover {
+            background-color: #b8962d;
+            transform: translateY(-2px);
+        }
+        .card {
+            background-color: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+        }
+        .notification-output {
+            background-color: #020617;
+            border: 1px solid #334155;
+            padding: 1rem;
+            border-radius: 0.375rem;
+            white-space: pre-wrap;
+            font-family: monospace;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Header -->
+    <header class="military-gradient border-b gold-border py-6 px-4 shadow-xl">
+        <div class="container mx-auto flex flex-col items-center">
+            <div class="w-24 h-24 mb-4 bg-slate-800 rounded-full flex items-center justify-center border-2 gold-border overflow-hidden">
+                <!-- Placeholder for Logo -->
+                <img src="img/sfsp logo.png" class="w-full h-full object-cover">
+            </div>
+            <h1 class="text-2xl font-bold gold-text">القوات الخاصة للأمن والحماية</h1>
+            <p class="text-slate-400 mt-1">نظام القيادة والتحكم للبلاغات</p>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="container mx-auto mt-6 px-4">
+        <div class="flex border-b border-slate-700">
+            <button onclick="switchTab('create')" id="tab-create" class="flex-1 py-3 text-center font-bold tab-active transition-all">
+                <i data-lucide="plus-circle" class="inline-block w-5 h-5 ml-2"></i>إنشاء إشعار
+            </button>
+            <button onclick="switchTab('database')" id="tab-database" class="flex-1 py-3 text-center font-bold text-slate-400 hover:text-slate-200 transition-all">
+                <i data-lucide="database" class="inline-block w-5 h-5 ml-2"></i>قاعدة البيانات
+            </button>
+            <button onclick="switchTab('info')" id="tab-info" class="flex-1 py-3 text-center font-bold text-slate-400 hover:text-slate-200 transition-all">
+                <i data-lucide="info" class="inline-block w-5 h-5 ml-2"></i>معلومات هامة
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container mx-auto py-8 px-4">
+        
+        <!-- Tab: Create Notification -->
+        <section id="content-create" class="space-y-6">
+            <div class="card">
+                <h2 class="text-xl font-bold mb-6 gold-text flex items-center">
+                    <i data-lucide="file-edit" class="ml-2"></i> بيانات الحدث الميداني
+                </h2>
+                
+                <form id="notificationForm" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Event Type -->
+                    <div>
+                        <label class="block text-sm font-medium mb-2">نوع الحدث</label>
+                        <select id="eventType" class="form-input" required>
+                            <option value="">اختر النوع...</option>
+                            <option>مخالف لنظامي الإقامة والعمل وأمن الحدود</option>
+                            <option>مخالف لنظامي الإقامة والعمل</option>
+                            <option>متغيب عن العمل</option>
+                            <option>حادث مروري</option>
+                            <option>إشتباه سرقة</option>
+                            <option> تحرش </option>
+                            <option>شخص مطلوب أمنياً</option>
+                            <option>مشجارة</option>
+                            <option>وصول وفد</option>
+                            <option>مغادرة وفد </option>
+                        </select>
+                    </div>
+
+                    <!-- Location -->
+                    <div>
+                        <label class="block text-sm font-medium mb-2">المكان</label>
+                        <div class="flex gap-2">
+                            <span class="bg-slate-700 px-3 py-2 rounded text-sm whitespace-nowrap self-center">منطقة المدينة المنورة /</span>
+                            <select id="locationGov" class="form-input w-1/3" required>
+                                <option value="محافظة خيبر">محافظة خيبر</option>
+                                <option value="محافظة العلا">محافظة العلا</option>
+                                <option value="محافظة تيماء">محافظة تيماء</option>
+                            </select>
+                            <input type="text" id="locationDetail" class="form-input flex-1" placeholder="تفاصيل الموقع..." required>
+                        </div>
+                    </div>
+
+                    <!-- Time & Date -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium mb-2">الوقت</label>
+                            <input type="time" id="eventTime" class="form-input" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">التاريخ (هجري)</label>
+    <!-- تم تغيير النوع إلى نص، وإضافة تلميح وشروط لصيغة الإدخال -->
+      <input type="text" id="eventDate" class="form-input" placeholder="مثال: 1448/02/25" required >
+                        </div>
+                    </div>
+
+                    <!-- Parties & Status -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium mb-2">عدد الأطراف</label>
+                            <input type="number" id="partiesCount" class="form-input" min="0" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">الحالة</label>
+                            <select id="eventStatus" class="form-input" required>
+                                <option>مستمر</option>
+                                <option>منتهي</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Details -->
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium mb-2">التفاصيل</label>
+                        <textarea id="eventDetails" rows="4" class="form-input" placeholder="اكتب تفاصيل الحدث هنا..." required></textarea>
+                    </div>
+
+                    <!-- People Data -->
+                    <div class="md:col-span-2 space-y-4 border-t border-slate-700 pt-4">
+                        <div class="flex justify-between items-center">
+                            <h3 class="text-lg font-semibold gold-text">بيانات الأشخاص</h3>
+                            <button type="button" onclick="addPerson()" class="text-sm bg-blue-600 hover:bg-blue-700 px-3 py-1 rounded transition-colors">
+                                <i data-lucide="user-plus" class="inline-block w-4 h-4 ml-1"></i> إضافة شخص آخر
+                            </button>
+                        </div>
+                        <div id="peopleContainer" class="space-y-4">
+                            <!-- Person Template -->
+                            <div class="person-entry grid grid-cols-1 md:grid-cols-6 gap-4 bg-slate-800/50 p-4 rounded border border-slate-700 relative">
+                                <div>
+                                    <label class="block text-xs mb-1">الصفة</label>
+                                    <select class="form-input text-sm p-1.5 person-role">
+                                        <option>بياناته</option>
+                                        <option>بياناته كالتالي:</option>
+                                        <option>بياناتهم</option>
+                                        <option>بياناتهم كالتالي:</option>
+                                        <option>بيانات صاحب المركبة</option>
+                                        <option>بيانات سائق المركبة</option>
+                                        <option>بيانات المرافق</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs mb-1">الاسم</label>
+                                    <input type="text" class="form-input text-sm p-1.5 person-name" placeholder="الاسم الرباعي">
+                                </div>
+                                <div>
+                                    <label class="block text-xs mb-1">نوع الهوية</label>
+                                    <select class="form-input text-sm p-1.5 person-id-type" onchange="toggleNationality(this)">
+                                        <option value="هوية وطنية رقم">هوية وطنية رقم</option>
+                                        <option value="إقامة رقم">إقامة رقم</option>
+                                        <option value="تأشيرة رقم">تأشيرة رقم</option>
+                                        <option value="جواز سفر رقم">جواز سفر رقم</option>
+                                        <option value="مخالف لنظام أمن الحدود">مخالف لنظام أمن الحدود</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs mb-1">رقم الهوية/الإقامة/الخ...</label>
+                                    <input type="text" class="form-input text-sm p-1.5 person-id-number" placeholder="أدخل الرقم" required>
+                                </div>
+                                <div class="nationality-field hidden">
+                                    <label class="block text-xs mb-1">الجنسية</label>
+                                    <input type="text" class="form-input text-sm p-1.5 person-nationality" placeholder="الجنسية">
+                                </div>
+                                <div>
+                                    <label class="block text-xs mb-1">العمر</label>
+                                    <input type="number" class="form-input text-sm p-1.5 person-age" placeholder="العمر">
+                                </div>
+                                <button type="button" onclick="this.parentElement.remove()" class="absolute -top-2 -left-2 bg-red-600 rounded-full p-1 hover:bg-red-700">
+                                    <i data-lucide="x" class="w-3 h-3"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Vehicle Data -->
+                    <div class="md:col-span-2 space-y-4 border-t border-slate-700 pt-4">
+                        <div class="flex justify-between items-center">
+                            <h3 class="text-lg font-semibold gold-text">بيانات المركبة (اختياري)</h3>
+                            <button type="button" onclick="addVehicle()" class="text-sm bg-green-700 hover:bg-green-800 px-3 py-1 rounded transition-colors">
+                                <i data-lucide="car" class="inline-block w-4 h-4 ml-1"></i> إضافة مركبة
+                            </button>
+                        </div>
+                        <div id="vehiclesContainer" class="space-y-4">
+                            <!-- Vehicle Template added dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Procedures -->
+                    <div class="md:col-span-2 space-y-4 border-t border-slate-700 pt-4">
+                        <div class="flex justify-between items-center">
+                            <h3 class="text-lg font-semibold gold-text">الإجراءات المتخذة</h3>
+                            <button type="button" onclick="addProcedure()" class="text-sm bg-slate-600 hover:bg-slate-700 px-3 py-1 rounded transition-colors">
+                                <i data-lucide="plus" class="inline-block w-4 h-4 ml-1"></i> إضافة إجراء
+                            </button>
+                        </div>
+                        <div id="proceduresContainer" class="space-y-2">
+                            <div class="flex gap-2">
+                                <input type="text" class="form-input procedure-text" placeholder="مثلاً: تم إيقاف المركبة وتسليمها للجهة المختصة">
+                                <button type="button" onclick="this.parentElement.remove()" class="text-red-500 hover:text-red-400 p-2"><i data-lucide="trash-2" class="w-5 h-5"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Seizures (Special for Riyadh/Deputy) -->
+                    <div class="md:col-span-2 border-t border-slate-700 pt-4">
+                        <label class="block text-sm font-medium mb-2 gold-text">المضبوطات (تظهر في إشعار الرياض  فقط)</label>
+                        <input type="text" id="seizures" class="form-input" placeholder="اكتب المضبوطات إن وجدت...">
+                    </div>
+
+                    <div class="md:col-span-2 flex justify-center pt-6">
+                        <button type="button" onclick="generateNotifications()" class="btn-primary px-12 py-3 text-lg">
+                            <i data-lucide="zap" class="inline-block w-5 h-5 ml-2"></i> توليد الإشعارات
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Outputs -->
+            <div id="outputsSection" class="hidden space-y-6">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Riyadh Template -->
+                    <div class="card flex flex-col">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="font-bold gold-text">إشعار الرياض</h3>
+                            <button onclick="copyToClipboard('outputRiyadh')" class="text-xs bg-slate-700 hover:bg-slate-600 px-2 py-1 rounded">نسخ</button>
+                        </div>
+                        <div id="outputRiyadh" class="notification-output flex-1"></div>
+                    </div>
+
+                    <!-- Minister Template -->
+                    <div class="card flex flex-col">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="font-bold gold-text">إشعار الوزير</h3>
+                            <button onclick="copyToClipboard('outputMinister')" class="text-xs bg-slate-700 hover:bg-slate-600 px-2 py-1 rounded">نسخ</button>
+                        </div>
+                        <div id="outputMinister" class="notification-output flex-1"></div>
+                    </div>
+
+                    <!-- Deputy Template -->
+                    <div class="card flex flex-col">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="font-bold gold-text">إشعار الوكيل</h3>
+                            <button onclick="copyToClipboard('outputDeputy')" class="text-xs bg-slate-700 hover:bg-slate-600 px-2 py-1 rounded">نسخ</button>
+                        </div>
+                        <div id="outputDeputy" class="notification-output flex-1"></div>
+                    </div>
+                </div>
+                
+                <div class="flex justify-center">
+                    <button onclick="saveToDatabase()" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-2 rounded-lg font-bold transition-all shadow-lg">
+                        <i data-lucide="save" class="inline-block w-5 h-5 ml-2"></i> حفظ الإشعار في قاعدة البيانات
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab: Database -->
+        <section id="content-database" class="hidden space-y-6">
+            <div class="card">
+                <div class="flex flex-col md:flex-row justify-between items-center mb-6 gap-4">
+                    <h2 class="text-xl font-bold gold-text flex items-center">
+                        <i data-lucide="archive" class="ml-2"></i> سجل الإشعارات المحفوظة
+                    </h2>
+                    <div class="flex items-center gap-2 w-full md:w-auto">
+                        <label class="text-sm whitespace-nowrap">تصفية حسب النوع:</label>
+                        <select id="filterType" onchange="renderDatabase()" class="form-input text-sm">
+                            <option value="الكل">الكل</option>
+                            <option>مخالف لنظامي الإقامة والعمل وأمن الحدود</option>
+                            <option>مخالف لنظامي الإقامة والعمل</option>
+                            <option>حادث مروري</option>
+                            <option>إشتباه سرقة</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-right border-collapse">
+                        <thead>
+                            <tr class="border-b border-slate-700 text-slate-400">
+                                <th class="py-3 px-4">التاريخ والوقت</th>
+                                <th class="py-3 px-4">نوع الحدث</th>
+                                <th class="py-3 px-4">الموقع</th>
+                                <th class="py-3 px-4">الحالة</th>
+                                <th class="py-3 px-4">الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dbTableBody">
+                            <!-- Rows added dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+                <div id="dbEmptyMessage" class="text-center py-10 text-slate-500 hidden">
+                    لا توجد إشعارات محفوظة حالياً.
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab: Important Info -->
+        <section id="content-info" class="hidden space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Add Note -->
+                <div class="card md:col-span-1">
+                    <h3 class="font-bold gold-text mb-4">إضافة ملاحظة/توجيه</h3>
+                    <div class="space-y-4">
+                        <textarea id="noteText" class="form-input" rows="4" placeholder="اكتب نص الملاحظة..."></textarea>
+                        <div class="flex flex-col gap-2">
+                            <label class="text-xs text-slate-400">إرفاق صورة (اختياري):</label>
+                            <input type="file" id="noteImage" accept="image/*" class="text-xs">
+                        </div>
+                        <button onclick="addNote()" class="btn-primary w-full">حفظ الملاحظة</button>
+                    </div>
+                </div>
+
+                <!-- Notes Display -->
+                <div class="card md:col-span-2">
+                    <h3 class="font-bold gold-text mb-4">لوحة المعلومات والتوجيهات</h3>
+                    <div id="notesContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Notes added dynamically -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal for View -->
+    <div id="viewModal" class="fixed inset-0 bg-black/80 hidden items-center justify-center z-50 p-4">
+        <div class="card w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-4 border-b border-slate-700 pb-2">
+                <h3 id="modalTitle" class="text-xl font-bold gold-text">تفاصيل الإشعار</h3>
+                <button onclick="closeModal()" class="text-slate-400 hover:text-white"><i data-lucide="x"></i></button>
+            </div>
+            <div id="modalContent" class="space-y-4 text-sm"></div>
+            <div class="mt-6 flex justify-end">
+                <button onclick="closeModal()" class="bg-slate-700 px-6 py-2 rounded">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Global State
+        let db = JSON.parse(localStorage.getItem('security_db')) || [];
+        let notes = JSON.parse(localStorage.getItem('security_notes')) || [];
+
+        // Tab Switching
+        function switchTab(tabId) {
+            const tabs = ['create', 'database', 'info'];
+            tabs.forEach(id => {
+                document.getElementById(`content-${id}`).classList.add('hidden');
+                document.getElementById(`tab-${id}`).classList.remove('tab-active');
+                document.getElementById(`tab-${id}`).classList.add('text-slate-400');
+            });
+            
+            document.getElementById(`content-${tabId}`).classList.remove('hidden');
+            document.getElementById(`tab-${tabId}`).classList.add('tab-active');
+            document.getElementById(`tab-${tabId}`).classList.remove('text-slate-400');
+
+            if(tabId === 'database') renderDatabase();
+            if(tabId === 'info') renderNotes();
+            
+            lucide.createIcons();
+        }
+
+        // Dynamic Fields
+        function addPerson() {
+            const container = document.getElementById('peopleContainer');
+            const div = document.createElement('div');
+            div.className = 'person-entry grid grid-cols-1 md:grid-cols-6 gap-4 bg-slate-800/50 p-4 rounded border border-slate-700 relative';
+            div.innerHTML = `
+                <div>
+                    <label class="block text-xs mb-1">الصفة</label>
+                    <select class="form-input text-sm p-1.5 person-role">
+                       <option>بياناته</option>
+                       <option>بياناته كالتالي:</option>
+                       <option>بياناتهم</option>
+                       <option>بياناتهم كالتالي:</option>
+                       <option>بيانات صاحب المركبة</option>
+                       <option>بيانات سائق المركبة</option>
+                       <option>بيانات المرافق</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs mb-1">الاسم</label>
+                    <input type="text" class="form-input text-sm p-1.5 person-name" placeholder="الاسم الرباعي">
+                </div>
+                <div>
+                    <label class="block text-xs mb-1">نوع الهوية</label>
+                    <select class="form-input text-sm p-1.5 person-id-type" onchange="toggleNationality(this)">
+                        <option value="هوية وطنية رقم">هوية وطنية رقم</option>
+                        <option value="إقامة رقم">إقامة رقم</option>
+                        <option value="تأشيرة رقم">تأشيرة رقم</option>
+                        <option value="جواز سفر رقم">جواز سفر رقم</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs mb-1">رقم الهوية/الإقامة/الخ...</label>
+                    <input type="text" class="form-input text-sm p-1.5 person-id-number" placeholder="أدخل الرقم" required>
+                </div>
+                <div class="nationality-field hidden">
+                    <label class="block text-xs mb-1">الجنسية</label>
+                    <input type="text" class="form-input text-sm p-1.5 person-nationality" placeholder="الجنسية">
+                </div>
+                <div>
+                    <label class="block text-xs mb-1">العمر</label>
+                    <input type="number" class="form-input text-sm p-1.5 person-age" placeholder="العمر">
+                </div>
+                <button type="button" onclick="this.parentElement.remove()" class="absolute -top-2 -left-2 bg-red-600 rounded-full p-1 hover:bg-red-700">
+                    <i data-lucide="x" class="w-3 h-3"></i>
+                </button>
+            `;
+            container.appendChild(div);
+            lucide.createIcons();
+        }
+
+        function toggleNationality(select) {
+            const entry = select.closest('.person-entry');
+            const natField = entry.querySelector('.nationality-field');
+            const idNumberField = entry.querySelector('.person-id-number').parentElement;
+            
+            if (select.value !== 'هوية وطنية رقم') {
+                natField.classList.remove('hidden');
+            } else {
+                natField.classList.add('hidden');
+            }
+
+            if (select.value === 'مخالف لنظام أمن الحدود') {
+                idNumberField.classList.add('hidden');
+                entry.querySelector('.person-id-number').value = "---";
+                entry.querySelector('.person-id-number').removeAttribute('required');
+            } else {
+                idNumberField.classList.remove('hidden');
+                entry.querySelector('.person-id-number').setAttribute('required', 'required');
+                if (entry.querySelector('.person-id-number').value === "---") {
+                    entry.querySelector('.person-id-number').value = "";
+                }
+            }
+        }
+
+        function addVehicle() {
+            const container = document.getElementById('vehiclesContainer');
+            const div = document.createElement('div');
+            div.className = 'vehicle-entry grid grid-cols-1 md:grid-cols-4 gap-4 bg-slate-800/50 p-4 rounded border border-slate-700 relative';
+            div.innerHTML = `
+                <div>
+                    <label class="block text-xs mb-1">رقم اللوحة</label>
+                    <input type="text" class="form-input text-sm p-1.5 vehicle-plate" placeholder="أ ب ج 123">
+                </div>
+                <div>
+                    <label class="block text-xs mb-1">النوع</label>
+                    <input type="text" class="form-input text-sm p-1.5 vehicle-type" placeholder="تويوتا">
+                </div>
+                <div>
+                    <label class="block text-xs mb-1">اللون</label>
+                    <input type="text" class="form-input text-sm p-1.5 vehicle-color" placeholder="أبيض">
+                </div>
+                <div>
+                    <label class="block text-xs mb-1">الموديل</label>
+                    <input type="text" class="form-input text-sm p-1.5 vehicle-model" placeholder="2024">
+                </div>
+                <button type="button" onclick="this.parentElement.remove()" class="absolute -top-2 -left-2 bg-red-600 rounded-full p-1 hover:bg-red-700">
+                    <i data-lucide="x" class="w-3 h-3"></i>
+                </button>
+            `;
+            container.appendChild(div);
+            lucide.createIcons();
+        }
+
+        function addProcedure() {
+            const container = document.getElementById('proceduresContainer');
+            const div = document.createElement('div');
+            div.className = 'flex gap-2';
+            div.innerHTML = `
+                <input type="text" class="form-input procedure-text" placeholder="اكتب الإجراء...">
+                <button type="button" onclick="this.parentElement.remove()" class="text-red-500 hover:text-red-400 p-2"><i data-lucide="trash-2" class="w-5 h-5"></i></button>
+            `;
+            container.appendChild(div);
+            lucide.createIcons();
+        }
+
+        // Logic
+        function formatMilitaryTime(timeStr) {
+            if(!timeStr) return "";
+            return timeStr.replace(':', '') 
+        }
+
+        function generateNotifications() {
+            const form = document.getElementById('notificationForm');
+            
+            // مسح التنبيهات السابقة
+            document.querySelectorAll('.border-red-500').forEach(el => el.classList.remove('border-red-500'));
+            const missingFields = [];
+
+            // التحقق من الحقول الأساسية المطلوبة وصحة البيانات
+            const requiredInputs = form.querySelectorAll('[required]');
+            requiredInputs.forEach(input => {
+                if (!input.checkValidity()) {
+                    input.classList.add('border-red-500');
+                    let label = input.closest('div').querySelector('label');
+                    let labelText = label ? label.innerText.trim() : (input.placeholder || "حقل مطلوب");
+                    
+                    if (!input.value || (input.tagName === 'SELECT' && input.value === "")) {
+                        missingFields.push(labelText + " (مطلوب)");
+                    } else {
+                        missingFields.push(labelText + " (القيمة غير صحيحة)");
+                    }
+                }
+            });
+
+            // التحقق من بيانات الأشخاص (إذا تمت إضافتهم)
+            document.querySelectorAll('.person-entry').forEach((el, idx) => {
+                const name = el.querySelector('.person-name');
+                const age = el.querySelector('.person-age');
+                const idNumber = el.querySelector('.person-id-number');
+                const idType = el.querySelector('.person-id-type');
+                const natField = el.querySelector('.nationality-field');
+                const natInput = el.querySelector('.person-nationality');
+
+                if (!name.value) {
+                    name.classList.add('border-red-500');
+                    missingFields.push(`اسم الشخص رقم ${idx + 1}`);
+                }
+                if (!idNumber.value) {
+                    idNumber.classList.add('border-red-500');
+                    missingFields.push(`رقم هوية الشخص رقم ${idx + 1}`);
+                }
+                if (!age.value) {
+                    age.classList.add('border-red-500');
+                    missingFields.push(`عمر الشخص رقم ${idx + 1}`);
+                }
+                // التحقق من الجنسية إذا لم تكن الهوية وطنية
+                if (!natField.classList.contains('hidden') && !natInput.value) {
+                    natInput.classList.add('border-red-500');
+                    missingFields.push(`جنسية الشخص رقم ${idx + 1}`);
+                }
+            });
+
+            // التحقق من بيانات المركبات (إذا تمت إضافتها)
+            document.querySelectorAll('.vehicle-entry').forEach((el, idx) => {
+                const plate = el.querySelector('.vehicle-plate');
+                const type = el.querySelector('.vehicle-type');
+                const color = el.querySelector('.vehicle-color');
+                const model = el.querySelector('.vehicle-model');
+
+                if (!plate.value) { plate.classList.add('border-red-500'); missingFields.push(`لوحة المركبة رقم ${idx + 1}`); }
+                if (!type.value) { type.classList.add('border-red-500'); missingFields.push(`نوع المركبة رقم ${idx + 1}`); }
+                if (!color.value) { color.classList.add('border-red-500'); missingFields.push(`لون المركبة رقم ${idx + 1}`); }
+                if (!model.value) { model.classList.add('border-red-500'); missingFields.push(`موديل المركبة رقم ${idx + 1}`); }
+            });
+
+            if (missingFields.length > 0) {
+                alert("يوجد نقص في البيانات التالية:\n- " + missingFields.join('\n- '));
+                const firstError = document.querySelector('.border-red-500');
+                if (firstError) firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+
+            const eventType = document.getElementById('eventType').value;
+            const location = `منطقة المدينة المنورة / ${document.getElementById('locationGov').value} / ${document.getElementById('locationDetail').value}`;
+            const time = formatMilitaryTime(document.getElementById('eventTime').value);
+            const date = document.getElementById('eventDate').value;
+            const parties = document.getElementById('partiesCount').value;
+            const status = document.getElementById('eventStatus').value;
+            const details = document.getElementById('eventDetails').value;
+            const seizures = document.getElementById('seizures').value;
+
+            // Gather People
+            let peopleText = "";
+            document.querySelectorAll('.person-entry').forEach((el, idx) => {
+                const role = el.querySelector('.person-role').value;
+                const name = el.querySelector('.person-name').value;
+                const idType = el.querySelector('.person-id-type').value;
+                const idNumber = el.querySelector('.person-id-number').value;
+                const nat = el.querySelector('.person-nationality').value;
+                const age = el.querySelector('.person-age').value;
+                
+                peopleText += `- ${role}:
+الاسم: ${name}
+`;
+                if(idType !== 'مخالف لنظام أمن الحدود') {
+                    peopleText += `  ${idType}: ${idNumber}
+`;
+                }
+                if(idType !== 'هوية وطنية رقم') peopleText += `  الجنسية: ${nat}\n`;
+                peopleText += `  يبلغ من العمر: ${age} عاماً\n`;
+            });
+
+            // Gather Vehicles
+            let vehicleText = "";
+            document.querySelectorAll('.vehicle-entry').forEach((el) => {
+                const plate = el.querySelector('.vehicle-plate').value;
+                const type = el.querySelector('.vehicle-type').value;
+                const color = el.querySelector('.vehicle-color').value;
+                const model = el.querySelector('.vehicle-model').value;
+                vehicleText += `- بيانات المركبة:
+نوع المركبة: ${type}
+اللون: ${color}
+الموديل: ${model}
+رقم اللوحة: ${plate}
+`;
+            });
+
+            // Gather Procedures
+            let procText = "";
+            document.querySelectorAll('.procedure-text').forEach((el, idx) => {
+                if(el.value) procText += `${el.value}\n`;
+            });
+
+            // Construct Templates
+            const commonBody = `نوع الحدث: ${eventType}\nالمكان: ${location}\nالوقت: ${time}\nالتاريخ: ${date}\nالأطراف: ${parties}\nالحالة: ${status}\nالتفاصيل: ${details}\n\n${peopleText}\n${vehicleText}\n\nالإجراءات المتخذة:\n${procText}`;
+
+            // 1. Riyadh
+            const riyadh = `الرياض\n\n${commonBody}\nإشعار سعادة محافظ محافظة العلا\n\nملاحظات إضافية: ${seizures || 'لا يوجد'}\n\n*أمل العلم حفظكم الله*`;
+            
+            // 2. Minister
+            const minister = `*سيدي أدام الله عزكم*\n\n${commonBody}\n- إشعار سعادة وكيل إمارة منطقة المدينة المنورة للشؤون الأمنية.\n- إشعار سعادة محافظ محافظة العلا.\n\nملاحظات إضافية: لايوجد\n\n*والله يحفظكم ويرعاكم سيدي*`;
+
+            // 3. Deputy
+            const deputy = `*سعادة وكيل إمارة منطقة المدينة المنورة للشؤون الأمنية*\n\n${commonBody}\n- إشعار سعادة محافظ محافظة العلا.\n\nملاحظات إضافية:\n\nلايوجد.\n\n*وتقبلوا خالص التحية والتقدير*`;
+
+            document.getElementById('outputRiyadh').innerText = riyadh;
+            document.getElementById('outputMinister').innerText = minister;
+            document.getElementById('outputDeputy').innerText = deputy;
+
+            document.getElementById('outputsSection').classList.remove('hidden');
+            window.scrollTo({ top: document.getElementById('outputsSection').offsetTop, behavior: 'smooth' });
+        }
+
+        function copyToClipboard(id) {
+            const text = document.getElementById(id).innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                alert("تم نسخ النص بنجاح!");
+            });
+        }
+
+        function saveToDatabase() {
+            const entry = {
+                id: Date.now(),
+                timestamp: new Date().toLocaleString('ar-SA'),
+                type: document.getElementById('eventType').value,
+                location: document.getElementById('locationGov').value + " / " + document.getElementById('locationDetail').value,
+                status: document.getElementById('eventStatus').value,
+                fullText: {
+                    riyadh: document.getElementById('outputRiyadh').innerText,
+                    minister: document.getElementById('outputMinister').innerText,
+                    deputy: document.getElementById('outputDeputy').innerText
+                }
+            };
+            db.unshift(entry);
+            localStorage.setItem('security_db', JSON.stringify(db));
+            alert("تم حفظ الإشعار في قاعدة البيانات بنجاح.");
+        }
+
+        function renderDatabase() {
+            const filter = document.getElementById('filterType').value;
+            const tbody = document.getElementById('dbTableBody');
+            const emptyMsg = document.getElementById('dbEmptyMessage');
+            tbody.innerHTML = "";
+
+            const filtered = filter === 'الكل' ? db : db.filter(i => i.type === filter);
+
+            if(filtered.length === 0) {
+                emptyMsg.classList.remove('hidden');
+            } else {
+                emptyMsg.classList.add('hidden');
+                filtered.forEach(item => {
+                    const tr = document.createElement('tr');
+                    tr.className = "border-b border-slate-800 hover:bg-slate-800/30 transition-colors";
+                    tr.innerHTML = `
+                        <td class="py-4 px-4 text-xs">${item.timestamp}</td>
+                        <td class="py-4 px-4 font-medium">${item.type}</td>
+                        <td class="py-4 px-4 text-sm text-slate-300">${item.location}</td>
+                        <td class="py-4 px-4">
+                            <span class="px-2 py-1 rounded-full text-xs ${item.status === 'مستمر' ? 'bg-orange-900/50 text-orange-400' : 'bg-green-900/50 text-green-400'}">${item.status}</span>
+                        </td>
+                        <td class="py-4 px-4">
+                            <button onclick="viewEntry(${item.id})" class="text-blue-400 hover:text-blue-300 ml-2"><i data-lucide="eye" class="w-4 h-4"></i></button>
+                            <button onclick="deleteEntry(${item.id})" class="text-red-400 hover:text-red-300"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
+            lucide.createIcons();
+        }
+
+        function viewEntry(id) {
+            const item = db.find(i => i.id === id);
+            if(!item) return;
+            
+            const content = document.getElementById('modalContent');
+            content.innerHTML = `
+                <div class="space-y-4">
+                    <div>
+                        <h4 class="font-bold gold-text mb-2">إشعار الرياض:</h4>
+                        <div class="bg-black p-3 rounded text-xs whitespace-pre-wrap">${item.fullText.riyadh}</div>
+                    </div>
+                    <div>
+                        <h4 class="font-bold gold-text mb-2">إشعار الوزير:</h4>
+                        <div class="bg-black p-3 rounded text-xs whitespace-pre-wrap">${item.fullText.minister}</div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('viewModal').classList.remove('hidden');
+            document.getElementById('viewModal').classList.add('flex');
+        }
+
+        function closeModal() {
+            document.getElementById('viewModal').classList.add('hidden');
+            document.getElementById('viewModal').classList.remove('flex');
+        }
+
+        function deleteEntry(id) {
+            if(confirm("هل أنت متأكد من حذف هذا السجل؟")) {
+                db = db.filter(i => i.id !== id);
+                localStorage.setItem('security_db', JSON.stringify(db));
+                renderDatabase();
+            }
+        }
+
+        // Notes Management
+        function addNote() {
+            const text = document.getElementById('noteText').value;
+            const fileInput = document.getElementById('noteImage');
+            
+            if(!text && !fileInput.files[0]) {
+                alert("يرجى كتابة نص أو اختيار صورة.");
+                return;
+            }
+
+            if(fileInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    saveNote(text, e.target.result);
+                };
+                reader.readAsDataURL(fileInput.files[0]);
+            } else {
+                saveNote(text, null);
+            }
+        }
+
+        function saveNote(text, imageData) {
+            const note = {
+                id: Date.now(),
+                text: text,
+                image: imageData,
+                date: new Date().toLocaleDateString('ar-SA')
+            };
+            notes.unshift(note);
+            localStorage.setItem('security_notes', JSON.stringify(notes));
+            document.getElementById('noteText').value = "";
+            document.getElementById('noteImage').value = "";
+            renderNotes();
+            alert("تم حفظ الملاحظة.");
+        }
+
+        function renderNotes() {
+            const container = document.getElementById('notesContainer');
+            container.innerHTML = "";
+            
+            notes.forEach(note => {
+                const div = document.createElement('div');
+                div.className = "bg-slate-800 p-4 rounded border border-slate-700 space-y-3 relative";
+                div.innerHTML = `
+                    <p class="text-sm whitespace-pre-wrap">${note.text}</p>
+                    ${note.image ? `<img src="${note.image}" class="w-full h-auto rounded border border-slate-600">` : ''}
+                    <div class="text-[10px] text-slate-500">${note.date}</div>
+                    <button onclick="deleteNote(${note.id})" class="absolute top-2 left-2 text-red-500 hover:text-red-400"><i data-lucide="x-circle" class="w-4 h-4"></i></button>
+                `;
+                container.appendChild(div);
+            });
+            lucide.createIcons();
+        }
+
+        function deleteNote(id) {
+            notes = notes.filter(n => n.id !== id);
+            localStorage.setItem('security_notes', JSON.stringify(notes));
+            renderNotes();
+        }
+    </script>
+</body>
+</html>
